@@ -45,11 +45,11 @@ static int cat(int fd, const char *name) {
 int main(int argc, char *argv[]) {
   int exit_status = 0;
   if (argc == 1) {
-    exit_status = cat(0, "stdin");
+    exit_status = cat(0, "-");
   } else {
     for (int i = 1; i < argc; i++) {
       if (argv[i][0] == '-' && argv[i][1] == '\0') {
-        exit_status |= cat(0, "stdin");
+        exit_status |= cat(0, "-");
       } else {
         int fd = open(argv[i], O_RDONLY);
         if (fd == -1) {
