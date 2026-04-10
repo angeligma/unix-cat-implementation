@@ -11,8 +11,7 @@ static int writeall(const char *buf, ssize_t n) {
   ssize_t w = 0;
   while (w < n) {
     ssize_t r = write(1, buf + w, n - w);
-    if (r == -1)
-      return -1;
+    if (r == -1) return -1;
     w += r;
   }
   return 0;
